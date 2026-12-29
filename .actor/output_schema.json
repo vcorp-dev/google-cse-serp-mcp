@@ -1,0 +1,17 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Google Search SERP & Custom Search (CSE) Output",
+  "description": "Structured customsearch/v1 compatible results and SERP results stored in the default dataset.",
+  "properties": {
+    "cseResults": {
+      "type": "string",
+      "title": "CSE Results (customsearch/v1)",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=cse"
+    },
+    "serpResults": {
+      "type": "string",
+      "title": "SERP Results",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=serp"
+    }
+  }
+}

@@ -7,11 +7,15 @@
   "buildTag": "latest",
   "minMemoryMbytes": 256,
   "maxMemoryMbytes": 1024,
+  "environmentVariables": {
+    "SERPER_API_KEY": "@SERPER_API_KEY"
+  },
   "usesStandbyMode": true,
   "meta": {
     "templateId": "js-empty"
   },
   "input": "./input_schema.json",
+  "output": "./output_schema.json",
   "dockerfile": "../Dockerfile",
   "storages": {
     "dataset": {
