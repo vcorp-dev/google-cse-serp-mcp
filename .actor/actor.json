@@ -1,0 +1,70 @@
+{
+  "actorSpecification": 1,
+  "name": "google-cse-serp-mcp",
+  "title": "Google Search SERP & Custom Search (CSE) API",
+  "description": "Drop-in replacement for Google Custom Search JSON API (customsearch/v1) and structured Google SERP Actor with Standby HTTP and MCP support.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 1024,
+  "usesStandbyMode": true,
+  "meta": {
+    "templateId": "js-empty"
+  },
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "title": "Google CSE / SERP Results",
+      "views": {
+        "cse": {
+          "title": "CSE Results (customsearch/v1)",
+          "transformation": {
+            "fields": [
+              "kind",
+              "searchInformation",
+              "queries",
+              "items",
+              "error"
+            ]
+          },
+          "display": {
+            "component": "table",
+            "properties": {
+              "kind": { "label": "Kind", "format": "text" },
+              "searchInformation": { "label": "Search Info", "format": "object" },
+              "queries": { "label": "Queries", "format": "object" },
+              "items": { "label": "Items", "format": "array" },
+              "error": { "label": "Error", "format": "object" }
+            }
+          }
+        },
+        "serp": {
+          "title": "SERP Results",
+          "transformation": {
+            "fields": [
+              "query",
+              "searchType",
+              "provider",
+              "searchInformation",
+              "organic",
+              "error"
+            ]
+          },
+          "display": {
+            "component": "table",
+            "properties": {
+              "query": { "label": "Query", "format": "text" },
+              "searchType": { "label": "Search Type", "format": "text" },
+              "provider": { "label": "Provider", "format": "text" },
+              "searchInformation": { "label": "Search Info", "format": "object" },
+              "organic": { "label": "Organic Results", "format": "array" },
+              "error": { "label": "Error", "format": "object" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.vcorp-dev/google-cse-serp-mcp",
+  "title": "Google Custom Search (CSE) & SERP MCP Server",
+  "description": "Drop-in Google Custom Search (customsearch/v1) replacement and structured Google SERP MCP server.",
+  "version": "1.0.0",
+  "repository": {
+    "url": "https://github.com/vcorp-dev/google-cse-serp-mcp",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@vcorp-dev/google-cse-serp-mcp",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "SERPER_API_KEY",
+          "description": "Primary Serper.dev API key (optional if using DataForSEO credentials or BYOK headers).",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "DATAFORSEO_LOGIN",
+          "description": "Optional DataForSEO login for automatic failover or BYOK.",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "DATAFORSEO_PASSWORD",
+          "description": "Optional DataForSEO password for automatic failover or BYOK.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://grant-mckinsey--google-cse-serp-mcp.apify.actor/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Apify API token (Bearer <APIFY_TOKEN>) required for Apify Standby access.",
+          "isRequired": true,
+          "isSecret": true
+        },
+        {
+          "name": "X-Serper-Api-Key",
+          "description": "Optional BYOK Serper.dev API key sent alongside Authorization to waive serp-page charges.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

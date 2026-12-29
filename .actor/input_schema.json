@@ -1,0 +1,205 @@
+{
+  "title": "Google Search SERP & Custom Search (CSE) Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Output Mode",
+      "type": "string",
+      "description": "Choose 'cse' for a Google Custom Search JSON API (customsearch/v1) response schema, or 'serp' for structured SERP data (organic, Knowledge Graph, Answer Box, People Also Ask, Related Searches, News, Images, Shopping).",
+      "default": "cse",
+      "enum": ["cse", "serp"],
+      "enumTitles": [
+        "Google CSE Drop-In (customsearch/v1)",
+        "Structured Google SERP"
+      ],
+      "editor": "select",
+      "sectionCaption": "Search Request",
+      "sectionDescription": "Configure output schema, search queries, vertical, and pagination."
+    },
+    "queries": {
+      "title": "Search Queries",
+      "type": "array",
+      "description": "List of search queries to execute. Each 10-result page counts as 1 Pay-Per-Event 'serp-page' (num > 10 charges ceil(num / 10) events). API callers may also pass a single 'q' field programmatically.",
+      "editor": "stringList",
+      "prefill": ["google custom search api alternative"]
+    },
+    "searchType": {
+      "title": "Search Vertical",
+      "type": "string",
+      "description": "Google search vertical to query.",
+      "default": "search",
+      "enum": ["search", "news", "images", "shopping"],
+      "enumTitles": [
+        "Web Search",
+        "Google News",
+        "Google Images",
+        "Google Shopping"
+      ],
+      "editor": "select"
+    },
+    "num": {
+      "title": "Results Per Query",
+      "type": "integer",
+      "description": "Number of results to return (1..10 in CSE mode; 1..100 in SERP mode). In SERP mode, requesting more than 10 results bills ceil(num / 10) serp-page events.",
+      "default": 10,
+      "minimum": 1,
+      "maximum": 100
+    },
+    "start": {
+      "title": "Start Index (CSE 1-based)",
+      "type": "integer",
+      "description": "1-based index of the first result (CSE mode, start + num - 1 <= 100). Leave empty when using Page Number in SERP mode.",
+      "minimum": 1,
+      "maximum": 100
+    },
+    "page": {
+      "title": "Page Number (SERP 1-based)",
+      "type": "integer",
+      "description": "1-based result page number (1..20) for SERP mode.",
+      "minimum": 1,
+      "maximum": 20
+    },
+    "gl": {
+      "title": "Country Code",
+      "type": "string",
+      "description": "2-letter ISO country code (e.g. us, gb, de, br).",
+      "editor": "textfield",
+      "sectionCaption": "Locale & Filters",
+      "sectionDescription": "Optional country, language, domain, date, and SafeSearch filters."
+    },
+    "hl": {
+      "title": "Language Code",
+      "type": "string",
+      "description": "Interface language code (e.g. en, es, fr, pt-br).",
+      "editor": "textfield"
+    },
+    "location": {
+      "title": "Geographic Location",
+      "type": "string",
+      "description": "Optional city/region location string for SERP mode (e.g. Austin, Texas, United States).",
+      "editor": "textfield"
+    },
+    "siteSearch": {
+      "title": "Site Restriction",
+      "type": "string",
+      "description": "Restrict results to (or exclude) a specific domain or path (e.g. docs.python.org).",
+      "editor": "textfield"
+    },
+    "siteSearchFilter": {
+      "title": "Site Filter Mode",
+      "type": "string",
+      "description": "Include only results from Site Restriction or exclude them.",
+      "default": "i",
+      "enum": ["i", "e"],
+      "enumTitles": [
+        "Include site (i)",
+        "Exclude site (e)"
+      ],
+      "editor": "select"
+    },
+    "dateRestrict": {
+      "title": "Date Restrict",
+      "type": "string",
+      "description": "Restrict results by age: d[N] (days), w[N] (weeks), m[N] (months), y[N] (years). Example: d7, m1.",
+      "editor": "textfield"
+    },
+    "exactTerms": {
+      "title": "Exact Phrase",
+      "type": "string",
+      "description": "Exact phrase that all results must contain.",
+      "editor": "textfield"
+    },
+    "excludeTerms": {
+      "title": "Exclude Words",
+      "type": "string",
+      "description": "Space-separated words to exclude from results.",
+      "editor": "textfield"
+    },
+    "fileType": {
+      "title": "File Type",
+      "type": "string",
+      "description": "Restrict results to a file extension (e.g. pdf, csv).",
+      "editor": "textfield"
+    },
+    "safe": {
+      "title": "SafeSearch",
+      "type": "string",
+      "description": "SafeSearch filtering level.",
+      "default": "off",
+      "enum": ["off", "active"],
+      "enumTitles": [
+        "Off",
+        "Active"
+      ],
+      "editor": "select"
+    },
+    "cx": {
+      "title": "Legacy CSE Engine ID",
+      "type": "string",
+      "description": "Optional legacy Google Programmable Search Engine ID echoed in CSE response metadata.",
+      "editor": "textfield"
+    },
+    "provider": {
+      "title": "Search Provider",
+      "type": "string",
+      "description": "Auto uses Serper primary with emergency DataForSEO failover. Explicit DataForSEO requires BYOK DataForSEO credentials.",
+      "default": "auto",
+      "enum": ["auto", "serper", "dataforseo"],
+      "enumTitles": [
+        "Auto (Serper + Failover)",
+        "Serper Only",
+        "DataForSEO (BYOK Only)"
+      ],
+      "editor": "select",
+      "sectionCaption": "Reliability & Concurrency",
+      "sectionDescription": "Control provider routing, batch concurrency, timeouts, and retry behavior."
+    },
+    "maxConcurrency": {
+      "title": "Max Concurrency",
+      "type": "integer",
+      "description": "Maximum concurrent search queries in batch mode (1..20).",
+      "default": 5,
+      "minimum": 1,
+      "maximum": 20
+    },
+    "timeoutMs": {
+      "title": "Per-Request Timeout (ms)",
+      "type": "integer",
+      "description": "Upstream timeout per attempt before retry or failover.",
+      "default": 10000,
+      "minimum": 1000,
+      "maximum": 60000
+    },
+    "maxRetries": {
+      "title": "Max Retries",
+      "type": "integer",
+      "description": "Exponential backoff retries on HTTP 429, 5xx, and timeout errors.",
+      "default": 3,
+      "minimum": 0,
+      "maximum": 6
+    },
+    "serperApiKey": {
+      "title": "BYOK Serper API Key",
+      "type": "string",
+      "description": "Optional: supply your own Serper.dev API key. Waives serp-page upstream charges and bypasses the free-tier demo cap.",
+      "editor": "textfield",
+      "isSecret": true,
+      "sectionCaption": "Bring Your Own Key (Optional)",
+      "sectionDescription": "Provide your own upstream credentials to waive serp-page charges and remove free-tier limits."
+    },
+    "dataforseoLogin": {
+      "title": "BYOK DataForSEO Login",
+      "type": "string",
+      "description": "Optional DataForSEO login for explicit DataForSEO queries or custom failover.",
+      "editor": "textfield"
+    },
+    "dataforseoPassword": {
+      "title": "BYOK DataForSEO Password",
+      "type": "string",
+      "description": "Optional DataForSEO password.",
+      "editor": "textfield",
+      "isSecret": true
+    }
+  }
+}

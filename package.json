@@ -1,0 +1,61 @@
+{
+  "name": "@vcorp-dev/google-cse-serp-mcp",
+  "mcpName": "io.github.vcorp-dev/google-cse-serp-mcp",
+  "version": "1.0.0",
+  "description": "Drop-in Google Custom Search JSON API (customsearch/v1) replacement, structured Google SERP Apify Actor, and MCP server.",
+  "type": "module",
+  "license": "MIT",
+  "author": "vcorp-dev",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/vcorp-dev/google-cse-serp-mcp"
+  },
+  "homepage": "https://github.com/vcorp-dev/google-cse-serp-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/vcorp-dev/google-cse-serp-mcp/issues"
+  },
+  "keywords": [
+    "google-custom-search",
+    "customsearch",
+    "cse",
+    "google-search",
+    "serp",
+    "mcp",
+    "model-context-protocol",
+    "apify",
+    "apify-actor",
+    "serper",
+    "dataforseo"
+  ],
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./mcp": "./src/mcp/server.js",
+    "./http": "./src/mcp/http.js"
+  },
+  "bin": {
+    "google-cse-serp-mcp": "./src/mcp/stdio.js",
+    "google-cse-serp-http": "./src/mcp/http.js"
+  },
+  "files": [
+    "src/",
+    "server.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "start": "node src/actor/main.js",
+    "mcp:stdio": "node src/mcp/stdio.js",
+    "mcp:http": "node src/mcp/http.js",
+    "test": "node --test test/validation.test.js test/cse-mapper.test.js test/providers.test.js test/mcp.test.js test/actor.test.js",
+    "test:live": "node --test test/smoke.live.test.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.25.0",
+    "apify": "^3.4.0",
+    "zod": "^3.24.0"
+  }
+}

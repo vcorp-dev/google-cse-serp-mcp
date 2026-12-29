@@ -1,0 +1,22 @@
+{
+  "pricingModel": "PAY_PER_EVENT",
+  "currency": "USD",
+  "events": {
+    "serp-page": {
+      "eventTitle": "Google Search / CSE Page",
+      "eventDescription": "One Google Search SERP or drop-in Custom Search (customsearch/v1) query page (up to 10 results in CSE mode).",
+      "recommendedPricingPer1k": {
+        "FREE": 4.0,
+        "BRONZE": 2.2,
+        "SILVER": 1.75,
+        "GOLD": 1.5
+      },
+      "recommendedEventPriceUsd": {
+        "FREE": 0.004,
+        "BRONZE": 0.0022,
+        "SILVER": 0.00175,
+        "GOLD": 0.0015
+      }
+    }
+  }
+}
